@@ -1,4 +1,41 @@
-# Packaging Quest Cast
+# Quest Cast
+
+## ADB + scrcpy 3.1
+
+> [!WARNING]
+> **Quest Cast is an unofficial third-party project.** Google, Genymobile and Meta do not publish this guide or the Quest Cast app. If you’re unsure about a third-party bundle on GitHub, download [Android SDK Platform-Tools from Google](https://developer.android.com/tools/releases/platform-tools) and [scrcpy from Genymobile](https://github.com/Genymobile/scrcpy/releases) directly.
+
+**One download includes both tools.** These links go directly to Genymobile’s original archives. We picked version 3.1 for compatibility with the original Quest.
+
+| Computer | Download ADB + scrcpy | Verify the archive |
+| --- | --- | --- |
+| Windows x64 | [Windows ZIP](https://github.com/Genymobile/scrcpy/releases/download/v3.1/scrcpy-win64-v3.1.zip) | [Windows SHA-256](https://github.com/Genymobile/scrcpy/blob/v3.1/doc/windows.md) |
+| Linux x86-64 | [Linux tar.gz](https://github.com/Genymobile/scrcpy/releases/download/v3.1/scrcpy-linux-x86_64-v3.1.tar.gz) | [Linux SHA-256](https://github.com/Genymobile/scrcpy/blob/v3.1/doc/linux.md) |
+
+### Start a USB cast
+
+1. Extract the entire archive. Keep ADB, scrcpy and the supporting files together.
+2. Enable Developer Mode on your Quest and connect it with a USB data cable.
+3. Open PowerShell or a terminal inside the extracted folder. Run the first command for your system. Accept **Allow USB debugging** in the headset for your own computer.
+4. Repeat the first command until your headset shows up as `device`. Then run the second command to mirror video.
+
+**Windows PowerShell**
+
+```powershell
+.\adb.exe devices
+.\scrcpy.exe --no-audio --no-control
+```
+
+**Linux**
+
+```sh
+./adb devices
+ADB="$PWD/adb" ./scrcpy --no-audio --no-control
+```
+
+For the Quest Cast desktop app and its single-eye TV view, visit [Quest Cast downloads and setup](https://quest-cast.merkurrrr.com/).
+
+## Packaging Quest Cast
 
 The Linux AppImage uses the AppImage type 2 runtime, Python Build Standalone and PyQt6. The Windows installer uses NSIS, the Python embeddable distribution and PyQt6. Both include the platform's scrcpy 3.1 release. ADB and FFmpeg are supplied by the Linux system. Windows includes ADB and uses FFmpeg from PATH for USB preview.
 
