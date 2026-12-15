@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+tools/
+packaging/cache/
+packaging/stage/
+packaging/release-repo/
+*.log

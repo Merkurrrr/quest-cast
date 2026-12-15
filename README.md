@@ -35,6 +35,14 @@ ADB="$PWD/adb" ./scrcpy --no-audio --no-control
 
 For the Quest Cast desktop app and its single-eye TV view, visit [Quest Cast downloads and setup](https://quest-cast.merkurrrr.com/).
 
+## Run from source
+
+Install Python 3, PyQt6, ADB and FFmpeg. Make sure ADB and FFmpeg are on your PATH. From the repository root, run `./run.sh` on Linux or `python app.py` on Windows.
+
+For Wi-Fi casting, extract the matching scrcpy archive above into `tools/` so the executable is at `tools/scrcpy-linux-x86_64-v3.1/scrcpy` or `tools/scrcpy-win64-v3.1/scrcpy.exe`.
+
+See the [casting guide](USAGE.md) for controls and demo mode, and [packaging notes](packaging/BUILD.md) for release builds.
+
 ## Packaging Quest Cast
 
 The Linux AppImage uses the AppImage type 2 runtime, Python Build Standalone and PyQt6. The Windows installer uses NSIS, the Python embeddable distribution and PyQt6. Both include the platform's scrcpy 3.1 release. ADB and FFmpeg are supplied by the Linux system. Windows includes ADB and uses FFmpeg from PATH for USB preview.

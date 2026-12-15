@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quest Cast | Quest 1 screen mirroring</title>
+<style>
+:root{color-scheme:dark;font:16px/1.55 system-ui,sans-serif;background:#0b1417;color:#e9f4f1;--mint:#a9f3d9;--muted:#a9beb9}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 86% 12%,#1d4b44,transparent 58%)}header,main,footer{max-width:1080px;margin:auto;padding:0 28px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:25px;border-bottom:1px solid #fff2}header a{color:inherit;text-decoration:none}.brand{font-weight:780;letter-spacing:-.03em}.brand:before{content:'◉';color:var(--mint);margin-right:9px}nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}nav a{font-size:.92em;padding:8px 13px;border-radius:20px}nav a[aria-current=page]{background:#e5fff018;color:var(--mint)}.stepper{max-width:760px;margin-top:28px}.step-progress{height:5px;border-radius:4px;background:#ffffff20;margin:16px 0 24px;overflow:hidden}.step-progress span{display:block;height:100%;background:var(--mint);transition:width .2s}.step-panel{min-height:220px}.step-number{color:var(--mint);font-size:.9rem;font-weight:700;letter-spacing:.04em}.step-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}.step-controls button{font:inherit;border:1px solid #87d6c455;color:var(--mint);background:#102123;border-radius:10px;padding:10px 16px;cursor:pointer}.step-controls button:disabled{opacity:.42;cursor:default}.step-dots{display:flex;justify-content:center;gap:7px}.step-dots i{width:7px;height:7px;border-radius:50%;background:#ffffff35}.step-dots i.active{background:var(--mint)}main{padding-block:58px}.hero{max-width:760px}h1{font-size:clamp(2.8rem,8vw,5.5rem);line-height:1;letter-spacing:-.065em;margin:0 0 24px}h2{font-size:1.55rem;letter-spacing:-.04em;margin:.2rem 0}.lead{font-size:1.2rem;color:var(--muted);max-width:55ch;margin-bottom:32px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin-block:24px}.card{padding:25px;background:#102123;border:1px solid #87d6c42f;border-radius:19px}.card p,footer{color:var(--muted)}a{color:var(--mint)}.button{display:inline-block;background:var(--mint);color:#112723;font-weight:730;text-decoration:none;border-radius:10px;padding:10px 15px}.meta{display:block;color:var(--muted);font-size:.85em;margin-top:12px}pre{overflow:auto;background:#091518;padding:11px 13px;border-radius:8px}footer{padding-block:24px;border-top:1px solid #fff2;font-size:.88rem}section[hidden]{display:none}:focus-visible{outline:2px solid var(--mint);outline-offset:3px}@media(max-width:500px){header,main,footer{padding-inline:18px}main{padding-block:39px}}
+</style>
+<header><a class="brand" href="/">Quest Cast</a><nav aria-label="Page sections"><a href="#downloads" aria-current="page">Downloads</a><a href="#adb-setup">ADB Setup</a><a href="#scrcpy-setup">SCRCPY 3.1 Setup</a></nav></header>
+<main>
+<section id="downloads"><div class="hero"><h1>Put your Quest 1<br>on the big screen.</h1><p class="lead">Mirror your headset to your PC over USB or Wi-Fi. Connect the PC to your TV and share a single-eye 16:9 view.</p></div>
+<div class="grid">
+<article class="card"><h2>Linux</h2><p>AppImage for x86-64 desktops. Uses ADB and FFmpeg from your distribution.</p><a class="button" href="https://github.com/Merkurrrr/quest-cast/releases/download/v1.0.0/Quest-Cast-x86_64.AppImage">Download AppImage ↓</a><span class="meta">Mark executable, then open it.</span></article>
+<article class="card"><h2>Windows</h2><p>For modest PCs, Quest Cast provides a lightweight video-only viewer. If your Windows PC and headset setup supports it, Meta also offers casting in the official Meta Horizon Link PC app.</p><p><a href="https://www.meta.com/help/quest/1517439565442928/">Meta Horizon Link and PC casting ↗</a></p><p>Quest Cast x64 installer with ADB bundled. Install FFmpeg separately for USB preview.</p><a class="button" href="https://github.com/Merkurrrr/quest-cast/releases/download/v1.0.0/Quest-Cast-Setup-x64.exe">Download Windows installer ↓</a><span class="meta">Unsigned preview build.</span></article>
+</div><p>Video only · 30 or 60 FPS Wi-Fi target · Local connection</p><p><a href="#adb-setup">Set up ADB and connect your headset →</a></p>
+<article class="card">
+  <h2>Tool bundles (unofficial, downloaded from official sources)</h2>
+  <p>Our unofficial guide links directly to Genymobile’s Windows and Linux downloads. Each archive includes ADB and scrcpy 3.1.</p>
+  <a href="https://github.com/Merkurrrr/quest-cast#adb--scrcpy-31">View tool bundles in the Quest Cast GitHub repo ↗</a>
+</article></section>
+<section id="adb-setup" hidden><div class="hero"><h1>ADB Setup</h1><p class="lead">Follow one step at a time to install ADB and connect your Quest.</p></div>
+<div class="stepper" data-stepper aria-label="ADB setup steps"><div class="step-number" aria-live="polite"></div><div class="step-progress" aria-hidden="true"><span></span></div><div class="step-panel card"></div><div class="step-controls"><button type="button" data-prev>← Back</button><div class="step-dots" aria-hidden="true"></div><button type="button" data-next>Next →</button></div></div>
+<template data-steps>
+<article><h2>Choose your computer</h2><p>Select the instructions for the computer running Quest Cast:</p><label>Operating system <select id="adb-os"><option value="arch">Arch, CachyOS or Manjaro</option><option value="debian">Ubuntu, Debian or Linux Mint</option><option value="fedora">Fedora</option><option value="suse">openSUSE</option><option value="windows">Windows</option><option value="other">Other Linux</option></select></label><p class="meta">You can change this selection later.</p></article>
+<article><h2>Install ADB</h2><div data-os="arch"><p>Open a terminal and install Android platform tools and FFmpeg:</p><pre><code>sudo pacman -S android-tools ffmpeg</code></pre></div><div data-os="debian" hidden><p>Open a terminal and install ADB and FFmpeg:</p><pre><code>sudo apt install adb ffmpeg</code></pre></div><div data-os="fedora" hidden><p>Open a terminal and install ADB and FFmpeg:</p><pre><code>sudo dnf install android-tools ffmpeg-free</code></pre></div><div data-os="suse" hidden><p>Install Android platform tools; install FFmpeg separately for USB preview:</p><pre><code>sudo zypper install android-tools</code></pre></div><div data-os="windows" hidden><p>Quest Cast’s Windows installer includes ADB. It is a lightweight option for modest PCs; if your setup supports it, Meta’s official Meta Horizon Link PC app also offers casting. For command-line ADB use, download and extract the ZIP, then open PowerShell in <code>platform-tools</code>.</p><p><a href="https://www.meta.com/help/quest/1517439565442928/">Meta Horizon Link setup and casting ↗</a></p><pre><code>.\adb.exe devices</code></pre><a href="https://developer.android.com/tools/releases/platform-tools">Official Windows Platform-Tools ↗</a></div><div data-os="other" hidden><p>Download and extract the Linux ZIP. Add its <code>platform-tools</code> folder to your PATH, then reopen Quest Cast.</p><a href="https://developer.android.com/tools/releases/platform-tools">Official Linux Platform-Tools ↗</a></div></article>
+<article><h2>Enable USB debugging</h2><ol><li>Enable Developer Mode for your Quest in the Meta app.</li><li>Connect the headset to your computer with a USB data cable.</li><li>Put on the headset and accept <strong>Allow USB debugging</strong>. You can allow this computer permanently if it is yours.</li></ol></article>
+<article><h2>Check the connection</h2><p>Run this command in a terminal (or press <strong>Refresh</strong> in Quest Cast):</p><pre><code>adb devices</code></pre><p>Your headset should appear as <code>device</code>. If it says <code>unauthorized</code>, check inside the headset for the debugging prompt, accept it, then check again.</p><p>For Wi-Fi casting, keep USB connected until the video appears. Your computer and headset need to use the same trusted Wi-Fi network.</p><a href="#scrcpy-setup">Next: scrcpy setup →</a></article>
+</template></section>
+<section id="scrcpy-setup" hidden><div class="hero"><h1>SCRCPY 3.1 Setup</h1><p class="lead">Follow these steps to run the same viewer Quest Cast uses. It is video-only; Quest Cast already bundles scrcpy 3.1.</p><a class="button" href="https://github.com/Genymobile/scrcpy/releases/tag/v3.1">Open the official 3.1 release ↗</a></div>
+<div class="stepper" data-stepper aria-label="scrcpy setup steps"><div class="step-number" aria-live="polite"></div><div class="step-progress" aria-hidden="true"><span></span></div><div class="step-panel card"></div><div class="step-controls"><button type="button" data-prev>← Back</button><div class="step-dots" aria-hidden="true"></div><button type="button" data-next>Next →</button></div></div>
+<template data-steps>
+<article><h2>Before you start</h2><p>Install ADB and authorize USB debugging first. If you have not done that, follow the <a href="#adb-setup">ADB setup steps</a>.</p><p>Choose your computer:</p><label>Operating system <select id="scrcpy-os"><option value="linux">Linux x86-64</option><option value="windows">Windows x64</option></select></label></article>
+<article><h2>Download and extract</h2><div data-os="linux"><p>Download <code>scrcpy-linux-x86_64-v3.1.tar.gz</code> from the official release, extract it, then open a terminal in the extracted folder.</p></div><div data-os="windows" hidden><p>Download <code>scrcpy-win64-v3.1.zip</code> from the official release, extract the whole folder, then open PowerShell in it.</p></div><p><a href="https://github.com/Genymobile/scrcpy/releases/tag/v3.1">Official scrcpy 3.1 downloads ↗</a></p></article>
+<article><h2>Connect over USB</h2><p>Connect and authorize the Quest over USB. Then run the command for your system:</p><div data-os="linux"><pre><code>./scrcpy --no-audio --no-control</code></pre></div><div data-os="windows" hidden><pre><code>.\scrcpy.exe --no-audio --no-control</code></pre></div><p>This shows the headset display without forwarding audio or sending controls.</p></article>
+<article><h2>Switch to Wi-Fi</h2><p>First connect over USB and confirm scrcpy can see the headset. Keep the computer and Quest on the same trusted Wi-Fi, then use scrcpy’s <code>--tcpip</code> option while USB is connected. Unplug only after the wireless video appears.</p><p>When finished, restart the headset or switch ADB back to USB mode so network debugging is no longer left enabled.</p><a href="#adb-setup">Review ADB setup →</a></article>
+</template></div></section>
+</main><footer>Quest Cast · Independent Quest 1 utility · <a href="https://github.com/Merkurrrr/quest-cast/releases/download/v1.0.0/Quest-Cast-source.tar.gz">Source</a> · <a href="https://github.com/Merkurrrr/quest-cast/releases/download/v1.0.0/SHA256SUMS.txt">SHA-256 checksums</a></footer>
+<script>
+const links = document.querySelectorAll('nav a');
+function showTab() {
+  const sections = ['downloads', 'adb-setup', 'scrcpy-setup'];
+  const selected = location.hash.slice(1);
+  const name = sections.includes(selected) ? selected : 'downloads';
+  for (const id of sections) document.getElementById(id).hidden = id !== name;
+  for (const link of links) {
+    if (link.hash === '#' + name) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+}
+addEventListener('hashchange', showTab);
+for (const root of document.querySelectorAll('[data-stepper]')) {
+  const steps = [...root.parentElement.querySelector('[data-steps]').content.children];
+  const panel = root.querySelector('.step-panel');
+  const counter = root.querySelector('.step-number');
+  const progress = root.querySelector('.step-progress span');
+  const dots = root.querySelector('.step-dots');
+  const previous = root.querySelector('[data-prev]');
+  const next = root.querySelector('[data-next]');
+  let index = 0;
+  dots.innerHTML = steps.map(() => '<i></i>').join('');
+  function render() {
+    panel.replaceChildren(steps[index].cloneNode(true));
+    counter.textContent = `Step ${index + 1} of ${steps.length}`;
+    progress.style.width = `${(index + 1) / steps.length * 100}%`;
+    [...dots.children].forEach((dot, i) => dot.classList.toggle('active', i === index));
+    previous.disabled = index === 0;
+    next.textContent = index === steps.length - 1 ? 'Done' : 'Next →';
+    const selects = panel.querySelectorAll('select');
+    selects.forEach(select => {
+      const key = select.id;
+      if (!root.dataset.os) root.dataset.os = select.value;
+      select.addEventListener('change', () => {
+        root.dataset.os = select.value;
+        root.querySelectorAll('[data-os]').forEach(el => { el.hidden = el.dataset.os !== select.value; });
+        document.querySelectorAll(`[data-stepper][data-os]`).forEach(other => {
+          const otherSelect = other.querySelector(`#${key}`);
+          if (otherSelect) otherSelect.value = select.value;
+        });
+      });
+    });
+    root.querySelectorAll('[data-os]').forEach(el => { el.hidden = el.dataset.os !== (root.dataset.os || 'arch'); });
+  }
+  previous.addEventListener('click', () => { if (index > 0) { index--; render(); } });
+  next.addEventListener('click', () => { if (index < steps.length - 1) { index++; render(); } });
+  render();
+}
+showTab();
+</script>
+</html>
